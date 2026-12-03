@@ -1,0 +1,17 @@
+# VPA-B: modo InPlaceOrRecreate, redimensiona o pod sem reiniciar (cai para Recreate se não conseguir).
+apiVersion: autoscaling.k8s.io/v1
+kind: VerticalPodAutoscaler
+metadata:
+  name: io-bound-vpa-b
+  namespace: poi
+  labels: {app: io-bound}
+spec:
+  targetRef: {apiVersion: apps/v1, kind: StatefulSet, name: io-bound}
+  updatePolicy:
+    updateMode: InPlaceOrRecreate
+    minReplicas: 1   # sem isso o VPA não mexe em workload de 1 réplica
+  resourcePolicy:
+    containerPolicies:
+      - containerName: io-bound
+        minAllowed: {cpu: 50m, memory: 64Mi}
+        maxAllowed: {cpu: 500m, memory: 512Mi}

@@ -1,0 +1,14 @@
+# HPA-A: alvo de 60% de memória e comportamento padrão (sobe rápido, desce após 5 min).
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: memory-bound-hpa-a
+  namespace: poi
+  labels: {app: memory-bound}
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: memory-bound}
+  minReplicas: 1
+  maxReplicas: 3
+  metrics:
+    - type: Resource
+      resource: {name: memory, target: {type: Utilization, averageUtilization: 60}}

@@ -1,0 +1,20 @@
+# HPA-B: alvo de 80% de CPU, sobe 1 pod por minuto e desce após 1 min.
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: io-bound-hpa-b
+  namespace: poi
+  labels: {app: io-bound}
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: StatefulSet, name: io-bound}
+  minReplicas: 1
+  maxReplicas: 3
+  metrics:
+    - type: Resource
+      resource: {name: cpu, target: {type: Utilization, averageUtilization: 80}}
+  behavior:
+    scaleUp:
+      stabilizationWindowSeconds: 60
+      policies: [{type: Pods, value: 1, periodSeconds: 60}]
+    scaleDown:
+      stabilizationWindowSeconds: 60
