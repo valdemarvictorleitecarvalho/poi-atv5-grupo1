@@ -5,6 +5,7 @@ import { check } from 'k6';
 export const opcoes = (padrao) => {
   const niveis = (__ENV.NIVEIS || padrao).split(',').map(Number);
   return {
+    noConnectionReuse: true, // conexão nova a cada requisição, para o balanceamento alcançar os pods novos do HPA
     scenarios: {
       carga: {
         executor: 'ramping-arrival-rate',
