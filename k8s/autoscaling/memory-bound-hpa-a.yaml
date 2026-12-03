@@ -1,4 +1,4 @@
-# HPA-A: alvo de 60% de memória e comportamento padrão (sobe rápido, desce após 5 min).
+# HPA-A: alvo de 60% de memória; sobe rápido e desce após 1 min.
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
@@ -12,3 +12,6 @@ spec:
   metrics:
     - type: Resource
       resource: {name: memory, target: {type: Utilization, averageUtilization: 60}}
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: 60

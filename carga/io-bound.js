@@ -1,4 +1,4 @@
-// Uso: k6 run [-e NIVEIS=2,6,12] --out csv=resultados/io-bound/<cenario>-k6.csv carga/io-bound.js
+// Uso: k6 run [-e NIVEIS=20,50,100] --out csv=resultados/io-bound/<cenario>-k6.csv carga/io-bound.js
 import { opcoes, requisitar } from './comum.js';
 
 export const options = opcoes('20,50,100');

@@ -1,4 +1,4 @@
-// Degraus de taxa fixa (req/s): 1 min subindo + 3 min parado em cada nível, depois 5 min sem carga.
+// Degraus de taxa fixa (req/s): 15 s subindo + 1 min parado em cada nível, depois 1 min sem carga (5 min no total).
 import http from 'k6/http';
 import { check } from 'k6';
 
@@ -13,9 +13,9 @@ export const opcoes = (padrao) => {
         preAllocatedVUs: 20,
         maxVUs: 300,
         stages: [
-          ...niveis.flatMap((n) => [{ duration: '1m', target: n }, { duration: '3m', target: n }]),
+          ...niveis.flatMap((n) => [{ duration: '15s', target: n }, { duration: '1m', target: n }]),
+          { duration: '15s', target: 0 },
           { duration: '1m', target: 0 },
-          { duration: '4m', target: 0 },
         ],
       },
     },
